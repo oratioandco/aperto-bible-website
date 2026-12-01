@@ -89,7 +89,7 @@ const nextChapter = {next};
       {prev_link}
       {next_link}
     </div>
-    <p class="license-note">Translation: Aperto Bible (AB-EN) | License: CC BY-SA 4.0</p>
+    <p class="license-note">Translation: Aperto Bible (AB-EN) | License: CC BY-ND 4.0</p>
   </footer>
 </BaseLayout>
 

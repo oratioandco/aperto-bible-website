@@ -212,7 +212,7 @@ const base = '';
     </div>
 
     <p class="mt-12 text-sm text-warm-gray">
-      Tłumaczenie: Aperto Bibel (AB-PL) | Licencja: CC BY-SA 4.0
+      Tłumaczenie: Aperto Bibel (AB-PL) | Licencja: CC BY-ND 4.0
     </p>
   </footer>
 </BaseLayout>

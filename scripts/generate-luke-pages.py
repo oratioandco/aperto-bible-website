@@ -216,7 +216,7 @@ const base = '';
     </div>
 
     <p class="mt-12 text-sm text-warm-gray">
-      Übersetzung: Aperto Bibel (AB-DE) | Lizenz: CC BY-SA 4.0
+      Übersetzung: Aperto Bibel (AB-DE) | Lizenz: CC BY-ND 4.0
     </p>
   </footer>
 </BaseLayout>

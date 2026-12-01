@@ -234,7 +234,7 @@ const base = '';
     </div>
 
     <p class="mt-12 text-sm text-warm-gray">
-      {translation_text} | Licencja: CC BY-SA 4.0
+      {translation_text} | Licencja: CC BY-ND 4.0
     </p>
   </footer>
 </BaseLayout>
