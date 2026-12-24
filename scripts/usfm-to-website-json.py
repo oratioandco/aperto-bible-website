@@ -10,6 +10,7 @@ Usage:
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -53,6 +54,45 @@ BOOK_META = {
         },
     },
 }
+
+
+class AdditionError(ValueError):
+    """An \\add marker the converter cannot place. Carries no file or verse; the caller adds them."""
+
+
+# USFM: exactly ONE whitespace character after a marker is the delimiter and not
+# text. Anything after it (a second space, a comma) belongs to the text.
+# "\\add, x" and "\\add , x" start with a comma and sit on the word before;
+# "\\add  Word" starts with a space that stays between the two words.
+ADD_PATTERN = re.compile(r'\\add(?!\*)[ \t\r\n]?(.*?)\\add\*', re.DOTALL)
+# Markers that open a new line or paragraph cannot sit inside one span.
+ADD_BLOCK_MARKER = re.compile(r'\\(?:q\d?|b|p|m|mi|pi\d?|li\d?|v|c|s\d?)(?![a-z0-9])')
+
+
+def convert_additions(text: str) -> str:
+    """Wrap every \\add ... \\add* in an amplification span.
+
+    Whitespace at the edges of an addition is moved outside the span, so words
+    never run together and the span starts and ends on a visible character.
+    Raises AdditionError when a marker is left over or cannot sit in one span.
+    """
+    def wrap(m):
+        inner = m.group(1)
+        if ADD_BLOCK_MARKER.search(inner):
+            raise AdditionError(f"line or paragraph marker inside an addition: {m.group(0)[:80]!r}")
+        core = inner.strip()
+        if not core:
+            raise AdditionError(f"empty addition: {m.group(0)[:80]!r}")
+        lead = ' ' if inner[:1].isspace() else ''
+        trail = ' ' if inner[-1:].isspace() else ''
+        return f'{lead}<span class="amplification">{core}</span>{trail}'
+
+    result = ADD_PATTERN.sub(wrap, text)
+    leftover = re.search(r'\\add', result)
+    if leftover:
+        raise AdditionError(f"unplaced \\add marker near {result[max(0, leftover.start() - 40):leftover.start() + 60]!r}")
+    return result
+
 
 
 class USFMToWebsiteConverter:
@@ -148,8 +188,7 @@ class USFMToWebsiteConverter:
             result = result[:match.start()] + result[match.end():]
 
         # Convert amplifications: \add ... \add* -> <span class="amplification">...</span>
-        add_pattern = r'\\add\s+(.*?)\\add\*'
-        result = re.sub(add_pattern, r'<span class="amplification">\1</span>', result, flags=re.DOTALL)
+        result = convert_additions(result)
 
         # Handle poetry line markers BEFORE stripping all markers
         # \q1 or \q (level 1) -> wrap in poetry-line-1 span
@@ -365,7 +404,10 @@ class USFMToWebsiteConverter:
                     poetry_level = 1
 
             # Convert verse text
-            converted_text, footnotes = self.convert_verse_text(verse_text)
+            try:
+                converted_text, footnotes = self.convert_verse_text(verse_text)
+            except AdditionError as e:
+                raise AdditionError(f"{self.book_meta['slug']} {chapter} ({language}) verse {verse_num}: {e}") from None
 
             # Append paragraph break if there's a \p after this verse
             if verse_num in paragraph_after_verse:
@@ -398,6 +440,14 @@ class USFMToWebsiteConverter:
                     'heading': heading,
                     'verses': section_verses
                 })
+
+        # No addition may be lost: every \add outside a footnote must come out as a span.
+        expected = len(re.findall(r'\\add(?!\*)', re.sub(r'\\f\s+\+.*?\\f\*', '', usfm_content, flags=re.DOTALL)))
+        found = sum(v['text'].count('class="amplification"') for v in processed_verses.values())
+        if expected != found:
+            raise AdditionError(
+                f"{self.book_meta['slug']} {chapter} ({language}): {expected} \\add markers in the text "
+                f"but {found} additions in the output (an addition outside any verse?)")
 
         return {
             'book': book_names.get(language, 'Luke'),
@@ -465,10 +515,16 @@ def main():
     print(f"\nConverting {book_label} chapters {chapters[0]}-{chapters[-1]} ({args.language})...\n")
 
     for chapter in chapters:
-        converter.convert_chapter(chapter, args.language)
+        try:
+            converter.convert_chapter(chapter, args.language)
+        except AdditionError as e:
+            # Do not write a chapter with lost addition marks.
+            print(f"ERROR: {e}", file=sys.stderr)
+            return 1
 
     print(f"\nConversion complete!")
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())
