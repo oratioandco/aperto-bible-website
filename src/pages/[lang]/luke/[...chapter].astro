@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { marked } from 'marked';
 import lukeLabels from '../../../data/luke-labels.json';
 import { TEXT_LANGUAGES } from '../../../data/textLanguages';
+import { visibleChapterList } from '../../../lib/readerNav';
 
 // ---------------------------------------------------------------------------
 // Load intro markdown for all languages
@@ -149,7 +150,8 @@ for (let ch = 1; ch <= 24; ch++) {
 // languages still surface whatever chapters they have content for
 // (typically just Luke 1).
 const TRIAL_LANGS = new Set(['de', 'en', 'pl']);
-const TRIAL_LUKE_CHAPTERS = new Set([1, 15]);
+// Visible chapters are defined once, in src/data/readerSelection.json (also used by previous/next).
+const TRIAL_LUKE_CHAPTERS = new Set(visibleChapterList('luke') ?? []);
 const isTrialView = TRIAL_LANGS.has(lang);
 
 // Native-availability map: which chapters exist in THIS language's own files.

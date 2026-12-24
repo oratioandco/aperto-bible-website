@@ -3,6 +3,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import PericopeCard from '../../../../components/PericopeCard.astro';
 import NewsletterSignup from '../../../../components/NewsletterSignup.astro';
 import { useTranslations } from '../../../../i18n/utils';
+import { neighbours } from '../../../../lib/readerNav';
 
 // ---------------------------------------------------------------------------
 // Load all pericope metadata + verse content via import.meta.glob
@@ -65,33 +66,24 @@ export function getStaticPaths() {
     metaMap[lang].push({ chapter, data: (mod as any).default ?? mod });
   }
 
-  const globalByLang: Record<string, Array<any>> = {};
-  for (const [lang, chapters] of Object.entries(metaMap)) {
-    const sorted = chapters.sort((a, b) => a.chapter - b.chapter);
-    globalByLang[lang] = [];
-    for (const { chapter, data } of sorted) {
-      for (const p of data.pericopes) {
-        globalByLang[lang].push({ ...p, chapter, lang });
-      }
-    }
-  }
-
+  // One path per passage. Previous/next stay inside the reader selection (src/lib/readerNav.ts).
   const paths: any[] = [];
-  for (const [lang, flat] of Object.entries(globalByLang)) {
-    for (let idx = 0; idx < flat.length; idx++) {
-      const p = flat[idx];
-      const chapterMeta = metaMap[lang].find(c => c.chapter === p.chapter)!;
-      paths.push({
-        params: { lang, chapter: String(p.chapter), pericope: p.id },
-        props: {
-          lang,
-          pericope: p,
-          chapter: p.chapter,
-          chapterPericopes: chapterMeta.data.pericopes,
-          prevPericope: idx > 0 ? flat[idx - 1] : null,
-          nextPericope: idx < flat.length - 1 ? flat[idx + 1] : null,
-        },
-      });
+  for (const [lang, chapters] of Object.entries(metaMap)) {
+    for (const { chapter, data } of chapters) {
+      for (const p of data.pericopes) {
+        const { prev, next } = neighbours('psalms', lang, chapter, p.id);
+        paths.push({
+          params: { lang, chapter: String(chapter), pericope: p.id },
+          props: {
+            lang,
+            pericope: { ...p, chapter, lang },
+            chapter,
+            chapterPericopes: data.pericopes,
+            prevPericope: prev,
+            nextPericope: next,
+          },
+        });
+      }
     }
   }
   return paths;
@@ -199,10 +191,10 @@ const booksLabel = booksLabelMap[lang] ?? 'Books';
   <!-- Top bar: prev + breadcrumb + study toggle + next -->
   <nav class="pericope-topbar">
     {prevPericope ? (
-      <a href={`/${lang}/psalms/${prevPericope.chapter}/${prevPericope.id}`} class="topbar-arrow" title={`${bookName} ${prevPericope.chapter}:${prevPericope.verses}`}>
+      <a href={`/${lang}/psalms/${prevPericope.chapter}/${prevPericope.id}`} class="topbar-arrow" title={`${bookName} ${prevPericope.chapter}:${prevPericope.verses}`} aria-label={`${t('reader.previousPassage')}: ${bookName} ${prevPericope.chapter}:${prevPericope.verses}`}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
-    ) : <span class="topbar-arrow is-disabled"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></span>}
+    ) : <span class="topbar-arrow is-disabled" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></span>}
 
     <div class="topbar-breadcrumb">
       {hasMultipleBooks ? (
@@ -245,10 +237,10 @@ const booksLabel = booksLabelMap[lang] ?? 'Books';
         <span class="material-symbols-rounded">school</span>
       </button>
       {nextPericope ? (
-        <a href={`/${lang}/psalms/${nextPericope.chapter}/${nextPericope.id}`} class="topbar-arrow" title={`${bookName} ${nextPericope.chapter}:${nextPericope.verses}`}>
+        <a href={`/${lang}/psalms/${nextPericope.chapter}/${nextPericope.id}`} class="topbar-arrow" title={`${bookName} ${nextPericope.chapter}:${nextPericope.verses}`} aria-label={`${t('reader.nextPassage')}: ${bookName} ${nextPericope.chapter}:${nextPericope.verses}`}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
         </a>
-      ) : <span class="topbar-arrow is-disabled"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>}
+      ) : <span class="topbar-arrow is-disabled" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></span>}
     </div>
   </nav>
 
@@ -277,7 +269,7 @@ const booksLabel = booksLabelMap[lang] ?? 'Books';
   <!-- Prev / Next navigation -->
   <nav class="pericope-nav">
     {prevPericope ? (
-      <a href={`/${lang}/psalms/${prevPericope.chapter}/${prevPericope.id}`} class="pericope-nav-btn pericope-nav-prev">
+      <a href={`/${lang}/psalms/${prevPericope.chapter}/${prevPericope.id}`} class="pericope-nav-btn pericope-nav-prev" aria-label={`${t('reader.previousPassage')}: ${bookName} ${prevPericope.chapter}:${prevPericope.verses} ${prevPericope.title}`}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M15 18l-6-6 6-6"/>
         </svg>
@@ -288,7 +280,7 @@ const booksLabel = booksLabelMap[lang] ?? 'Books';
       </a>
     ) : <div />}
     {nextPericope ? (
-      <a href={`/${lang}/psalms/${nextPericope.chapter}/${nextPericope.id}`} class="pericope-nav-btn pericope-nav-next">
+      <a href={`/${lang}/psalms/${nextPericope.chapter}/${nextPericope.id}`} class="pericope-nav-btn pericope-nav-next" aria-label={`${t('reader.nextPassage')}: ${bookName} ${nextPericope.chapter}:${nextPericope.verses} ${nextPericope.title}`}>
         <div class="pericope-nav-label pericope-nav-label-right">
           <span class="pericope-nav-meta">{bookName} {nextPericope.chapter}:{nextPericope.verses}</span>
           <span class="pericope-nav-title">{nextPericope.title}</span>
@@ -297,7 +289,14 @@ const booksLabel = booksLabelMap[lang] ?? 'Books';
           <path d="M9 18l6-6-6-6"/>
         </svg>
       </a>
-    ) : <div />}
+    ) : (
+      <a href={`/${lang}/psalms/`} class="pericope-nav-btn pericope-nav-next pericope-nav-end">
+        <div class="pericope-nav-label pericope-nav-label-right">
+          <span class="pericope-nav-meta">{t('reader.endOfSelection')}</span>
+          <span class="pericope-nav-title">{t('reader.backToOverview')}: {bookName}</span>
+        </div>
+      </a>
+    )}
   </nav>
 
   <NewsletterSignup lang={lang} />

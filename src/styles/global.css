@@ -860,3 +860,10 @@ audio::-webkit-media-controls-panel {
     overflow: hidden;
     pointer-events: none;
 }
+
+/* Visible keyboard focus for links and buttons (language switch, previous/next) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #8B7355;
+  outline-offset: 2px;
+}
