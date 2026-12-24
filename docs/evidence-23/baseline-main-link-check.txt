@@ -1,0 +1,33 @@
+Checked 553 reader pages, 4977 language links, 1804 previous/next links.
+
+5226 findings (1905 distinct):
+
+Language links that lose the passage or point nowhere: 1767
+ - /de/luke/1/benedictus: English link goes to /en/luke/1, expected /en/luke/1/benedictus
+ - /de/luke/1/benedictus: Deutsch link goes to /de/luke/1, expected /de/luke/1/benedictus
+ - /de/luke/1/benedictus: Polski link goes to /pl/luke/1, expected /pl/luke/1/benedictus
+ - /de/luke/1/heimsuchung: English link goes to /en/luke/1, expected /en/luke/1/visitation
+ - /de/luke/1/heimsuchung: Deutsch link goes to /de/luke/1, expected /de/luke/1/heimsuchung
+ - /de/luke/1/heimsuchung: Polski link goes to /pl/luke/1, expected /pl/luke/1/visitation
+ - /de/luke/1/johannes-geburt: English link goes to /en/luke/1, expected /en/luke/1/john-birth
+ - /de/luke/1/johannes-geburt: Deutsch link goes to /de/luke/1, expected /de/luke/1/johannes-geburt
+ - /de/luke/1/johannes-geburt: Polski link goes to /pl/luke/1, expected /pl/luke/1/john-birth
+ - /de/luke/1/johannes-kindheit: English link goes to /en/luke/1, expected /en/luke/1/john-childhood
+ - /de/luke/1/johannes-kindheit: Deutsch link goes to /de/luke/1, expected /de/luke/1/johannes-kindheit
+ - /de/luke/1/johannes-kindheit: Polski link goes to /pl/luke/1, expected /pl/luke/1/john-childhood
+ ... and 1755 more
+
+Previous/next links that leave the selection or their chapter: 138
+ - /de/luke/1/johannes-kindheit: next/previous /de/luke/2/kein-platz-f-r-den-k-nig leaves the selection (luke 2 is hidden)
+ - /de/luke/10/die-aussendung-der-zweiundsiebzig: hidden chapter 10: previous/next /de/luke/9/nachfolge-und-ihre-kosten leaves its chapter
+ - /de/luke/10/maria-und-marta: hidden chapter 10: previous/next /de/luke/11/wie-man-betet leaves its chapter
+ - /de/luke/11/wehe-der-religi-sen-elite: hidden chapter 11: previous/next /de/luke/12/f-rchtet-euch-nicht leaves its chapter
+ - /de/luke/11/wie-man-betet: hidden chapter 11: previous/next /de/luke/10/maria-und-marta leaves its chapter
+ - /de/luke/12/f-rchtet-euch-nicht: hidden chapter 12: previous/next /de/luke/11/wehe-der-religi-sen-elite leaves its chapter
+ - /de/luke/12/zeichen-der-zeit: hidden chapter 12: previous/next /de/luke/13/umkehren-oder-zugrunde-gehen leaves its chapter
+ - /de/luke/13/klage-ber-jerusalem: hidden chapter 13: previous/next /de/luke/14/sabbatheilung leaves its chapter
+ - /de/luke/13/umkehren-oder-zugrunde-gehen: hidden chapter 13: previous/next /de/luke/12/zeichen-der-zeit leaves its chapter
+ - /de/luke/14/das-salz: hidden chapter 14: previous/next /de/luke/15/gleichnisse-vom-verlorenen leaves its chapter
+ - /de/luke/14/sabbatheilung: hidden chapter 14: previous/next /de/luke/13/klage-ber-jerusalem leaves its chapter
+ - /de/luke/15/der-ltere-bruder: next/previous /de/luke/16/der-ungerechte-verwalter leaves the selection (luke 16 is hidden)
+ ... and 126 more

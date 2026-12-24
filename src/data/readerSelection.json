@@ -1,0 +1,6 @@
+{
+  "_comment": "Chapters shown in the reader. Defined once; used by the Luke chapter list, the previous/next links and the language switch. A book not listed here shows every chapter it has. Hidden chapters keep their URLs, but their previous/next stays inside the chapter.",
+  "visibleChapters": {
+    "luke": [1, 15]
+  }
+}
