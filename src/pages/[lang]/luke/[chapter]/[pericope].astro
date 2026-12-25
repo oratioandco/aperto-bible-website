@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import PericopeCard from '../../../../components/PericopeCard.astro';
+import DraftNotice from '../../../../components/DraftNotice.astro';
 import NewsletterSignup from '../../../../components/NewsletterSignup.astro';
 import { useTranslations } from '../../../../i18n/utils';
 import { TEXT_LANGUAGES } from '../../../../data/textLanguages';
@@ -256,6 +257,8 @@ const booksLabel = booksLabelMap[lang] ?? 'Books';
       layoutIndex={0}
     />
   </div>
+
+  <DraftNotice lang={lang} />
 
   <!-- Prev / Next navigation -->
   <nav class="pericope-nav">
