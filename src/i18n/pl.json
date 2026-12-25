@@ -100,6 +100,9 @@
       "title": "Dostępne języki",
       "intro": "Obecnie dostępne w pięciu językach, każdy kulturowo dostosowany do swojego kontekstu:"
     },
+    "join": {
+      "p1": "Tekst powstaje rozdział po rozdziale, księga po księdze. Na razie można czytać Ewangelię według Łukasza (rozdziały 1 i 15), Dzieje Apostolskie (rozdział 17) oraz Psalmy 23, 137 i 139 – wszystko po niemiecku, angielsku i polsku. Wszystkie te rozdziały to wersje robocze: powstały przy użyciu AI, a sprawdzanie przez ludzi jeszcze trwa. Strony z pogłębioną egzegezą są obecnie dostępne do Ewangelii według Łukasza, rozdziały 1–2; kolejne powstają. Przy wielu wersetach są już przypisy, ale jeszcze nie przy wszystkich."
+    },
     "team": {
       "title": "Zespół",
       "description": "Aperto to projekt społecznościowy z siedzibą w Berlinie. Jesteśmy tłumaczami, muzykami, projektantami i programistami oddanymi idei uczynienia Pisma dostępnym dla wszystkich."
@@ -337,6 +340,8 @@
     }
   },
   "reader": {
+    "draftNotice": "Ten tekst jest wersją roboczą. Powstał przy użyciu AI, a sprawdzanie przez ludzi jeszcze trwa.",
+    "draftNoticeLink": "Jak pracujemy",
     "previousPassage": "Poprzedni fragment",
     "nextPassage": "Następny fragment",
     "endOfSelection": "To koniec wybranych fragmentów.",
