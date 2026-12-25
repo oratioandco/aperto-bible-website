@@ -10,6 +10,7 @@ Usage:
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -53,6 +54,14 @@ BOOK_META = {
         },
     },
 }
+
+
+# Exit code for an \\add the converter cannot place; regen-from-public.py fails on it.
+EXIT_UNPLACED_ADDITION = 3
+
+
+class UnplacedAddition(ValueError):
+    """An \\add marker the converter cannot turn into an addition span."""
 
 
 class USFMToWebsiteConverter:
@@ -148,8 +157,27 @@ class USFMToWebsiteConverter:
             result = result[:match.start()] + result[match.end():]
 
         # Convert amplifications: \add ... \add* -> <span class="amplification">...</span>
-        add_pattern = r'\\add\s+(.*?)\\add\*'
-        result = re.sub(add_pattern, r'<span class="amplification">\1</span>', result, flags=re.DOTALL)
+        # The marker ends at a single delimiter space (or at once when the text
+        # follows directly, as in "\add, alles"). Any further space belongs to the
+        # reading text and stays, outside the span, so no word touches the addition.
+        def wrap_addition(m):
+            lead, body, trail = m.group(1), m.group(2), m.group(3)
+            # Source typo guard: "grzesznicy,\add ludzie" has no space after the comma.
+            # A letter never follows a comma, full stop etc. directly, so set a space.
+            before = m.string[m.start() - 1] if m.start() else ''
+            if not lead and before in ',;:.!?' and body[:1].isalpha():
+                lead = ' '
+            return f'{lead}<span class="amplification">{body}</span>{trail}'
+
+        result = re.sub(r'\\add(?![A-Za-z0-9*+])\s?(\s*)(.*?)(\s*)\\add\*', wrap_addition,
+                        result, flags=re.DOTALL)
+
+        # Any \add left now could not be placed. Stop instead of letting the
+        # clean-up below drop the mark and publish the addition as Bible text.
+        leftover = re.search(r'\\\+?add\b\*?', result)
+        if leftover:
+            at = result[max(0, leftover.start() - 30):leftover.end() + 30]
+            raise UnplacedAddition(f'cannot place addition marker near "{at.strip()}"')
 
         # Handle poetry line markers BEFORE stripping all markers
         # \q1 or \q (level 1) -> wrap in poetry-line-1 span
@@ -365,7 +393,10 @@ class USFMToWebsiteConverter:
                     poetry_level = 1
 
             # Convert verse text
-            converted_text, footnotes = self.convert_verse_text(verse_text)
+            try:
+                converted_text, footnotes = self.convert_verse_text(verse_text)
+            except UnplacedAddition as e:
+                raise UnplacedAddition(f'verse {verse_num}: {e}') from None
 
             # Append paragraph break if there's a \p after this verse
             if verse_num in paragraph_after_verse:
@@ -417,7 +448,10 @@ class USFMToWebsiteConverter:
         with open(usfm_path, 'r', encoding='utf-8') as f:
             usfm_content = f.read()
 
-        result = self.convert_usfm_to_website_json(usfm_content, chapter, language)
+        try:
+            result = self.convert_usfm_to_website_json(usfm_content, chapter, language)
+        except UnplacedAddition as e:
+            raise UnplacedAddition(f'{usfm_path}: {e}') from None
 
         # Write output: {book-slug}-{chapter}-{language}.json
         slug = self.book_meta['slug']
@@ -465,10 +499,15 @@ def main():
     print(f"\nConverting {book_label} chapters {chapters[0]}-{chapters[-1]} ({args.language})...\n")
 
     for chapter in chapters:
-        converter.convert_chapter(chapter, args.language)
+        try:
+            converter.convert_chapter(chapter, args.language)
+        except UnplacedAddition as e:
+            print(f"ERROR: {e}", file=sys.stderr)
+            return EXIT_UNPLACED_ADDITION
 
     print(f"\nConversion complete!")
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

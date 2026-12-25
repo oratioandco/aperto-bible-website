@@ -20,7 +20,8 @@ Env:
   GITHUB_TOKEN /  optional — relieves anonymous GitHub API rate limits
   USFM_AUTH_TOKEN
 
-Exit code is 0 unless a real failure should block the deploy; a transient API
+Exit code is 1 if a chapter has an \\add marker the converter cannot place
+(the deploy stops rather than publish that addition as Bible text), otherwise 0 unless a real failure should block the deploy; a transient API
 error warns and falls back to the committed JSONs (build still succeeds).
 """
 import json
@@ -101,6 +102,7 @@ def main() -> int:
 
     # Regenerate each chapter via the existing converter (unchanged).
     regen = 0
+    failed = 0
     for slug, chapter, lang in sorted(jobs):
         r = subprocess.run(
             [sys.executable, str(SCRIPTS / "usfm-to-website-json.py"),
@@ -108,7 +110,12 @@ def main() -> int:
              "--usfm-dir", str(STAGING), "--output-dir", str(OUTPUT_DIR)],
             capture_output=True, text=True,
         )
-        if r.returncode != 0:
+        if r.returncode == 3:
+            # An addition the converter could not place. Do not fall back to the
+            # committed JSON: fail the build so the mark is not published as text.
+            print(f"::error::{slug} {chapter} {lang}: {r.stderr.strip()}")
+            failed += 1
+        elif r.returncode != 0:
             print(f"::warning::converter failed for {slug} {chapter} {lang}: "
                   f"{r.stderr.strip() or r.stdout.strip()}")
         else:
@@ -117,7 +124,7 @@ def main() -> int:
 
     print(f"Regenerated {regen} chapter JSON(s) in {OUTPUT_DIR} from {REPO}@{REF}.")
     shutil.rmtree(STAGING, ignore_errors=True)
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
