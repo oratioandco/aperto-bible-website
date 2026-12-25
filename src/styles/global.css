@@ -377,6 +377,14 @@ p.paragraph-break {
     font-size: 0.825rem;
     line-height: 1.2;
     color: var(--color-text);
+    /* The tooltip sits inside the italic verse text. Upright note text lets *italic* words show. */
+    font-style: normal;
+}
+
+.footnote-tooltip-content em,
+.footnote-text em,
+.study-note-content em {
+    font-style: italic;
 }
 
 /* Mobile adjustments */

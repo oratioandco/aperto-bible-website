@@ -70,6 +70,54 @@ class Additions(unittest.TestCase):
         with self.assertRaises(ADDITION_ERROR):
             convert("a \\add eins\n\\q2 zwei\\add* b")
 
+class SpacesAndMarkers(unittest.TestCase):
+    def test_space_after_closing_name_marker_stays(self):
+        self.assertEqual(convert(r"\nd Wiekuisty\nd* jest moim pasterzem"), "Wiekuisty jest moim pasterzem")
+
+    def test_space_after_closing_name_marker_before_a_word_stays(self):
+        self.assertEqual(convert(r"do domu \nd Wiekuistego\nd* i tam"), "do domu Wiekuistego i tam")
+
+    def test_name_marker_next_to_punctuation(self):
+        self.assertEqual(convert(r"Hirte \nd Ewige\nd*, der"), "Hirte Ewige, der")
+
+    def test_add_after_comma_with_one_space_keeps_the_words_apart(self):
+        out = convert(r"grzesznicy,\add ludzie\add*, z którymi")
+        self.assertEqual(out, f"grzesznicy, {OPEN}ludzie</span>, z którymi")
+
+    def test_add_after_comma_before_a_letter_in_the_middle(self):
+        out = convert(r"najlepszą szatę,\add ojcowską\add* i ubierzcie")
+        self.assertEqual(out, f"najlepszą szatę, {OPEN}ojcowską</span> i ubierzcie")
+
+    def test_add_after_a_word_without_space_is_not_split(self):
+        out = convert(r"Drachmen\add s\add* hat")
+        self.assertEqual(out, f"Drachmen{OPEN}s</span> hat")
+
+    def test_add_after_sentence_end(self):
+        out = convert(r"Er kam.\add Dann ging er.\add* Weiter")
+        self.assertEqual(out, f"Er kam. {OPEN}Dann ging er.</span> Weiter")
+
+
+class NoteMarkup(unittest.TestCase):
+    def note(self, ft):
+        with tempfile.TemporaryDirectory() as d:
+            c = conv.USFMToWebsiteConverter(Path(d), Path(d), book="luke")
+            return c.parse_footnote(f"+ \\fr 1,1 \\fk TEXT \\fq Wort \\ft {ft}")["content"]
+
+    def test_it_becomes_stars(self):
+        self.assertEqual(self.note(r"Das Verb ist \it yarbîṣēnî\it*, eine Form."), "Das Verb ist *yarbîṣēnî*, eine Form.")
+
+    def test_em_becomes_stars(self):
+        self.assertEqual(self.note(r"Der Titel \em Fugitive\em* (1856)."), "Der Titel *Fugitive* (1856).")
+
+    def test_nd_becomes_the_plain_name(self):
+        self.assertEqual(self.note(r"Das Haus \nd PANU\nd* ist"), "Das Haus PANU ist")
+
+    def test_markdown_stars_and_lone_star_stay(self):
+        self.assertEqual(self.note("Hebrew *YHWH* and the form *abhar"), "Hebrew *YHWH* and the form *abhar")
+
+    def test_html_is_not_touched_here(self):
+        self.assertEqual(self.note(r"<b>x</b> \it y\it*"), "<b>x</b> *y*")
+
 
 class Chapter(unittest.TestCase):
     USFM = "\\c 1\n\\s1 Titel\n\\p\n\\v 1 Eins\\add, zwei\\add*.\n\\v 2 Drei.\n"

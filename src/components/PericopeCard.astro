@@ -1,6 +1,7 @@
 ---
 import { marked } from 'marked';
 import SongPlayer from './SongPlayer.astro';
+import { noteHtml } from '../lib/noteText.mjs';
 import { useTranslations } from '../i18n/utils';
 
 interface Song {
@@ -163,11 +164,7 @@ function processVerseWithFootnotes(text: string, footnotes: Footnote[], verseNum
       const key = fnKey(verseNum, fn.keyword);
 
       // Escape HTML in content to prevent XSS
-      const escapedContent = fn.content
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      const escapedContent = noteHtml(fn.content);
       const escapedKeyword = fn.keyword
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -340,7 +337,7 @@ function splitIntoParagraphs(verses: { verse: any; idx: number }[]): string[] {
                   <span class="footnote-chevron material-symbols-rounded text-sm ml-auto" style="color: var(--color-text-muted)">expand_more</span>
                 </summary>
                 <div class="footnote-content pl-10 pt-2 pb-1">
-                  <p class="footnote-text text-sm leading-relaxed" style="color: var(--color-text)">{fn.content}</p>
+                  <p class="footnote-text text-sm leading-relaxed" style="color: var(--color-text)" set:html={noteHtml(fn.content)}></p>
                 </div>
               </details>
             </li>
@@ -646,7 +643,7 @@ function splitIntoParagraphs(verses: { verse: any; idx: number }[]): string[] {
                 <span class="study-note-ref">{fn.ref}</span>
               </div>
               <p class="study-note-keyword">{fn.keyword}</p>
-              <p class="study-note-content">{fn.content}</p>
+              <p class="study-note-content" set:html={noteHtml(fn.content)}></p>
             </li>
           ))}
         </ul>
