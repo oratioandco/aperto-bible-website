@@ -208,7 +208,7 @@
     },
     "join": {
       "title": "Join Us",
-      "p1": "We're building this one chapter at a time, one book at a time. Right now you can read the whole Gospel of Luke in German, English, and Polish, alongside Acts 17 and Psalms 23, 137, and 139 as further samples. Deep-dive exegesis pages cover Luke 1–2 today and are expanding — and every verse already carries inline notes.",
+      "p1": "We're building this one chapter at a time, one book at a time. Right now you can read Luke 1 and 15, Acts 17, and Psalms 23, 137, and 139, each in German, English, and Polish. Every chapter is a draft: it was drafted with AI, and human review is still under way. Deep-dive exegesis pages cover Luke 1–2 today and are expanding; many verses carry inline notes, but not yet all of them.",
       "p2": "Come see what we're making. Bring your doubts. Bring your longing.",
       "readLuke": "Read Luke",
       "goDeeper": "Want to go deeper?",
@@ -370,6 +370,8 @@
     "readLuke": "Read Luke →"
   },
   "reader": {
+    "draftNotice": "This text is a draft. It was drafted with AI, and human review is still under way.",
+    "draftNoticeLink": "How we work",
     "previousPassage": "Previous passage",
     "nextPassage": "Next passage",
     "endOfSelection": "This is the end of the selection.",

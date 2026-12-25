@@ -90,7 +90,7 @@ Gdzie jesteśmy: **niemiecki i polski są najdalej, a angielski tuż za nimi; sz
 
 Najważniejsze pytanie, na które odpowiadamy wprost — w tym o to, jak zmienia się ono w miarę, jak rośniemy.
 
-**W fazie próbnej, w której jesteśmy teraz, system doprowadza każdy fragment do standardu wizji, a potem człowiek czyta go, zanim zostanie opublikowany** — przegląd z prawem zmiany czegokolwiek, prowadzony przez kogoś, kto zna zarówno język źródłowy, jak i docelowy. Tak właśnie uczymy się, gdzie systemowi można zaufać, i dlatego zaczynamy od garstki rozdziałów, zamiast pospiesznie wypuszczać całą Biblię.
+**W fazie próbnej, w której jesteśmy teraz, system doprowadza każdy fragment do standardu wizji. Potem każdy fragment ma przeczytać człowiek, zanim zostanie opublikowany. Ten przegląd nie jest jeszcze zakończony:** ludzie wciąż sprawdzają wszystkie trzy języki, dlatego każdy rozdział należy traktować jako wersję roboczą. Podczas przeglądu można zmienić wszystko, a przeprowadzić go powinna osoba znająca zarówno język źródłowy, jak i docelowy. Tak właśnie uczymy się, gdzie systemowi można zaufać, i dlatego zaczynamy od garstki rozdziałów, zamiast pospiesznie wypuszczać całą Biblię.
 
 **Na dużą skalę ten przedpublikacyjny przegląd nie może pozostać taki sam — i twierdzimy, że nie powinien.** Sensem Aperto jest dotrzeć do wspólnot, które czekały pokoleniami właśnie dlatego, że tłumaczenie wers po wersie ludzką ręką do nich się nie skaluje. Dlatego system jest tak pomyślany, by *od tego nie zależeć*: ludzie ustalają metodę i standardy oraz czuwają nad każdym krytykiem; próg gwarantuje, że nic zepsutego ani anachronicznego nigdy nie ujrzy światła dziennego; słabsze fragmenty pojawiają się oznaczone, a nie ukryte.
 

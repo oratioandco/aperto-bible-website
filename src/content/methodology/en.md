@@ -90,7 +90,7 @@ Where we are: **German and Polish are furthest along, with English close behind;
 
 The question that matters most, answered plainly — including how it changes as we grow.
 
-**In the trial phase we’re in now, the system carries each passage to the vision standard, and then a human reads it before it’s published** — a review with the authority to change anything, by someone who knows both the source and the target language. This is how we learn where the system can be trusted, and why we’re starting with a small set of chapters rather than rushing out a whole Bible.
+**In the trial phase we’re in now, the system carries each passage to the vision standard. The goal of this phase is that a human then reads it before it’s published — but that review is not finished:** human review of all three languages is still under way, so treat every chapter as a draft. The review has the authority to change anything and is meant to be done by someone who knows both the source and the target language. This is how we learn where the system can be trusted, and why we’re starting with a small set of chapters rather than rushing out a whole Bible.
 
 **At scale, that pre-publication read can’t stay the same — and we’d argue it shouldn’t.** The point of Aperto is to reach communities that have waited generations precisely because line-by-line human translation doesn’t scale to them. So the system is built *not to depend on it*: humans set the method and the standards and curate every critic; the floor guarantees nothing broken or anachronistic is ever published; weaker passages appear flagged, not hidden.
 

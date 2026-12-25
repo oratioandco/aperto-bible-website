@@ -200,7 +200,7 @@
     },
     "join": {
       "title": "Mach mit",
-      "p1": "Wir bauen das Kapitel für Kapitel, Buch für Buch. Im Moment: das ganze Lukasevangelium auf Deutsch, Englisch und Polnisch, dazu Apostelgeschichte 17 und die Psalmen 23, 137 und 139 als weitere Proben. Vertiefende Exegese-Seiten gibt es heute zu Lukas 1–2, weitere folgen — und jeder Vers trägt schon jetzt Anmerkungen.",
+      "p1": "Wir gehen Kapitel für Kapitel vor, Buch für Buch. Derzeit kannst du Lukas 1 und 15, Apostelgeschichte 17 sowie die Psalmen 23, 137 und 139 lesen, jeweils auf Deutsch, Englisch und Polnisch. Alle diese Kapitel sind Entwürfe: Sie wurden mit KI entworfen, die Prüfung durch Menschen läuft noch. Vertiefende Seiten zur Exegese gibt es derzeit zu Lukas 1–2, weitere folgen. Bei vielen Versen stehen schon Anmerkungen, aber noch nicht bei allen.",
       "p2": "Komm und sieh, woran wir arbeiten. Bring deine Zweifel mit. Bring deine Sehnsucht mit.",
       "readLuke": "Lukas lesen",
       "goDeeper": "Lust, tiefer einzutauchen?",
@@ -362,6 +362,8 @@
     "readLuke": "Lukas lesen →"
   },
   "reader": {
+    "draftNotice": "Dieser Text ist ein Entwurf. Er wurde mit KI entworfen; die Prüfung durch Menschen läuft noch.",
+    "draftNoticeLink": "So arbeiten wir",
     "previousPassage": "Vorheriger Abschnitt",
     "nextPassage": "Nächster Abschnitt",
     "endOfSelection": "Das ist das Ende der Auswahl.",
