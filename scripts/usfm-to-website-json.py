@@ -65,6 +65,7 @@ class AdditionError(ValueError):
 # "\\add, x" and "\\add , x" start with a comma and sit on the word before;
 # "\\add  Word" starts with a space that stays between the two words.
 ADD_PATTERN = re.compile(r'\\add(?!\*)[ \t\r\n]?(.*?)\\add\*', re.DOTALL)
+PUNCT_BEFORE_ADD = ',;:.!?'
 # Markers that open a new line or paragraph cannot sit inside one span.
 ADD_BLOCK_MARKER = re.compile(r'\\(?:q\d?|b|p|m|mi|pi\d?|li\d?|v|c|s\d?)(?![a-z0-9])')
 
@@ -84,6 +85,11 @@ def convert_additions(text: str) -> str:
         if not core:
             raise AdditionError(f"empty addition: {m.group(0)[:80]!r}")
         lead = ' ' if inner[:1].isspace() else ''
+        # "grzesznicy,\add ludzie": the single space is only the delimiter, but a
+        # letter right after punctuation would run into it. Keep a space there.
+        before = m.string[m.start() - 1:m.start()]
+        if not lead and before and before in PUNCT_BEFORE_ADD and inner[:1].isalpha():
+            lead = ' '
         trail = ' ' if inner[-1:].isspace() else ''
         return f'{lead}<span class="amplification">{core}</span>{trail}'
 
@@ -93,6 +99,14 @@ def convert_additions(text: str) -> str:
         raise AdditionError(f"unplaced \\add marker near {result[max(0, leftover.start() - 40):leftover.start() + 60]!r}")
     return result
 
+
+
+def convert_note_markup(text: str) -> str:
+    """Character markers in a note: \\it and \\em become *...* (the page shows italics),
+    \\nd becomes the plain name. The page escapes the text, so no HTML goes in here."""
+    text = re.sub(r'\\(?:it|em)\s+(.*?)\\(?:it|em)\*', r'*\1*', text, flags=re.DOTALL)
+    text = re.sub(r'\\nd\s+(.*?)\\nd\*', r'\1', text, flags=re.DOTALL)
+    return text
 
 
 class USFMToWebsiteConverter:
@@ -144,6 +158,7 @@ class USFMToWebsiteConverter:
         content = content_match.group(1).strip() if content_match else ""
         content = re.sub(r'\\fq\s+', '', content)
         content = re.sub(r'\\fq\*', '', content)
+        content = convert_note_markup(content)
 
         # Determine category from \fk value
         category_key_upper = category_key.upper()
@@ -235,8 +250,13 @@ class USFMToWebsiteConverter:
 
         result = close_poetry_spans(result)
 
-        # Clean up any remaining USFM markers
-        result = re.sub(r'\\[a-z]+\d*\*?\s*', '', result)
+        # Character markers (\nd ... \nd*, \it ... \it*): keep the words, drop the markers.
+        # The space after a closing marker belongs to the text.
+        result = re.sub(r'\\(?:nd|it|em|bd|sc)\s+(.*?)\\(?:nd|it|em|bd|sc)\*', r'\1', result, flags=re.DOTALL)
+
+        # Clean up any remaining USFM markers (a closing marker leaves its trailing space alone)
+        result = re.sub(r'\\[a-z]+\d*\*', '', result)
+        result = re.sub(r'\\[a-z]+\d*\s*', '', result)
 
         # Clean up whitespace
         result = re.sub(r'\s+', ' ', result).strip()

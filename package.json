@@ -7,7 +7,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check:links": "node scripts/check-reader-links.mjs"
+    "check:links": "node scripts/check-reader-links.mjs",
+    "check:notes": "node scripts/check-notes-and-verses.mjs",
+    "test": "python3 scripts/test_usfm_additions.py && node --test scripts/test_note_text.mjs scripts/test_check_notes_and_verses.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.17",
