@@ -431,11 +431,11 @@
     },
     "privacy": {
       "title": "Datenschutzerklärung",
-      "lastUpdated": "Stand: 9. Juli 2026",
+      "lastUpdated": "Stand: 26. Dezember 2026",
       "intro": "Diese Website ist auf Datensparsamkeit ausgelegt: keine Nutzerkonten, keine Werbung, keine Tracking-Cookies, keine Analyseprofile. Hier steht, was technisch verarbeitet wird — und welche Rechte Sie haben.",
       "dataCollection": {
         "title": "Was verarbeitet wird",
-        "text": "Schriften werden über Google Fonts (Google Ireland Ltd.) geladen; beim Aufruf einer Seite wird Ihre IP-Adresse an Google übermittelt. Das Formular \"Mitmachen\" wird von Tally (Tally BV, Belgien) bereitgestellt und verarbeitet Ihre Angaben erst, wenn Sie es öffnen und absenden. Die Newsletter-Anmeldung läuft über SendFox (ContentFox LLC, USA) und speichert Name und E-Mail-Adresse nur mit Ihrer Einwilligung; Sie können sich jederzeit über den Link in jeder E-Mail abmelden. Audiodateien werden von dieser Website selbst ausgeliefert."
+        "text": "Beim Aufruf einer Seite werden keine Inhalte von anderen Diensten nachgeladen (zum Hosting siehe unten). Schriften und Audiodateien liefert diese Website selbst aus. Externe Dienste werden erst geladen, wenn Sie sie nutzen. Das Formular „Mitmachen“ und die Feedback-Schaltflächen stellt Tally (Tally BV, Belgien) bereit. Das Tally-Skript wird geladen, sobald Sie eines davon öffnen. Ihr Browser verbindet sich dann mit Tally und mit dem Fehlerüberwachungsdienst Sentry. Tally erhält Ihre Eingaben erst, wenn Sie sie absenden. Die Newsletter-Anmeldung läuft über SendFox (ContentFox LLC, USA). Das SendFox-Skript wird geladen, sobald Sie in das Anmeldefeld klicken, und bindet Google reCAPTCHA als Spamschutz ein. Ab diesem Zeitpunkt wird Ihre IP-Adresse an Google übermittelt. SendFox speichert Name und E-Mail-Adresse nur mit Ihrer Einwilligung; Sie können sich jederzeit über den Link in jeder E-Mail abmelden."
       },
       "hosting": {
         "title": "Hosting",
