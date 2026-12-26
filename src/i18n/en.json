@@ -439,11 +439,11 @@
     },
     "privacy": {
       "title": "Privacy Policy",
-      "lastUpdated": "Last updated: July 9, 2026",
+      "lastUpdated": "Last updated: December 26, 2026",
       "intro": "This website is built around data minimization: no user accounts, no advertising, no tracking cookies, no analytics profiles. Below is what is technically processed, and your rights.",
       "dataCollection": {
         "title": "What is processed",
-        "text": "Fonts are loaded from Google Fonts (Google Ireland Ltd.); when a page loads, your IP address is transmitted to Google. The \"Get involved\" form is provided by Tally (Tally BV, Belgium) and processes the data you enter only when you open and submit it. The newsletter signup is provided by SendFox (ContentFox LLC, USA) and stores your name and email address only with your consent; you can unsubscribe at any time via the link in every email. Audio files are served from this website itself."
+        "text": "Opening a page loads nothing from other services; for hosting, see below. Fonts and audio files are served from this website itself. External services load only when you use them. The \"Get involved\" form and the feedback buttons are provided by Tally (Tally BV, Belgium). The Tally script loads as soon as you open one of them; your browser then connects to Tally and to an error-reporting service (Sentry). Tally processes what you enter only once you submit it. The newsletter signup is provided by SendFox (ContentFox LLC, USA). The SendFox script loads as soon as you click into the signup field, and it brings Google reCAPTCHA for spam protection; from that moment your IP address is transmitted to Google. SendFox stores your name and email address only with your consent; you can unsubscribe at any time via the link in every email."
       },
       "hosting": {
         "title": "Hosting",
